@@ -1,12 +1,572 @@
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-   <title>The stylora</title> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>STYLORA | Your Personal AI Fashion Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fbf6f1;
+            color: #171316;
+        }
+
+        /* NAVIGATION BAR */
+
+        header {
+            background-color: #171316;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: bold;
+            color: #a52a4c;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #b84b68;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 570px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(
+                120deg,
+                #171316,
+                #4b1428,
+                #791b3a
+            );
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #e5a6b7;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #eadde1;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #a52a4c;
+            color: white;
+            padding: 15px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background-color: #d04b70;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-family: Georgia, serif;
+            font-size: 40px;
+            color: #741a36;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #746b6d;
+            line-height: 1.7;
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            text-align: center;
+            background-color: #fffdfa;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about-content p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #62575b;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-it-works {
+            background-color: #f5e9e8;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border-bottom: 4px solid #791b3a;
+            transition: 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px #4b142822;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background-color: #791b3a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            color: #741a36;
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            color: #746b6d;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* WHY STYLORA */
+
+        .why {
+            background-color: #fffdfa;
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .benefit {
+            padding: 28px;
+            background: #fbf6f1;
+            border-radius: 15px;
+        }
+
+        .benefit h3 {
+            color: #791b3a;
+            margin-bottom: 12px;
+        }
+
+        .benefit p {
+            color: #746b6d;
+            line-height: 1.7;
+        }
+
+        /* FREE TRIAL */
+
+        .trial {
+            text-align: center;
+            background: #171316;
+            color: white;
+        }
+
+        .trial h2 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .trial p {
+            color: #e3d3d8;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #0e0b0d;
+            color: white;
+            padding: 35px;
+            text-align: center;
+        }
+
+        footer span {
+            color: #bd5975;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .steps-container,
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-Your most compatible fashion tool
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <div class="logo">STYLORA</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#how">How It Works</a>
+            <a href="#why">Why STYLORA</a>
+            <a href="#trial">Free Trial</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HOME PAGE -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Discover Your
+                <span>Perfect Style.</span>
+            </h1>
+
+            <p>
+                Meet STYLORA, your personal AI-powered fashion
+                assistant. Explore collections from multiple
+                clothing shops, virtually try on outfits,
+                compare your favourite looks and shop with
+                greater confidence.
+            </p>
+
+            <a href="#trial" class="button">
+                Start Your Style Journey
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT STYLORA -->
+
+    <section class="about" id="about">
+
+        <div class="section-title">
+
+            <h2>Welcome to STYLORA</h2>
+
+            <p>DISCOVER • TRY • SHOP</p>
+
+        </div>
+
+        <div class="about-content">
+
+            <p>
+                STYLORA is an AI-powered fashion platform
+                designed to make clothing selection easier,
+                smarter and more convenient.
+
+                It allows both men and women to explore
+                fashion collections from multiple clothing
+                shops, personalise their preferences and
+                virtually try on outfits using their own
+                photos.
+
+                Customers can compare different looks and
+                purchase their favourite outfits from
+                participating shops.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW STYLORA WORKS -->
+
+    <section class="how-it-works" id="how">
+
+        <div class="section-title">
+
+            <h2>How STYLORA Works</h2>
+
+            <p>
+                Six simple steps towards a smarter
+                fashion shopping experience.
+            </p>
+
+        </div>
+
+        <div class="steps-container">
+
+            <div class="step">
+                <div class="step-number">01</div>
+
+                <h3>Upload</h3>
+
+                <p>
+                    Upload a photo of yourself to begin
+                    your personalised virtual fashion
+                    experience.
+                </p>
+            </div>
+
+
+            <div class="step">
+                <div class="step-number">02</div>
+
+                <h3>Personalize</h3>
+
+                <p>
+                    Choose your occasion and dressing
+                    preferences to personalise your
+                    fashion journey.
+                </p>
+            </div>
+
+
+            <div class="step">
+                <div class="step-number">03</div>
+
+                <h3>Discover</h3>
+
+                <p>
+                    Explore different clothing collections
+                    available from multiple participating
+                    fashion shops.
+                </p>
+            </div>
+
+
+            <div class="step">
+                <div class="step-number">04</div>
+
+                <h3>Try-on</h3>
+
+                <p>
+                    Use AI virtual try-on to preview how
+                    selected outfits may look on you.
+                </p>
+            </div>
+
+
+            <div class="step">
+                <div class="step-number">05</div>
+
+                <h3>Compare</h3>
+
+                <p>
+                    Compare different outfit previews
+                    and choose the look that you prefer.
+                </p>
+            </div>
+
+
+            <div class="step">
+                <div class="step-number">06</div>
+
+                <h3>Purchase</h3>
+
+                <p>
+                    Purchase your favourite outfit
+                    through the participating clothing shop.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY USE STYLORA -->
+
+    <section class="why" id="why">
+
+        <div class="section-title">
+
+            <h2>Why Choose STYLORA?</h2>
+
+            <p>
+                Fashion shopping made easier,
+                more personal and more convenient.
+            </p>
+
+        </div>
+
+        <div class="benefits">
+
+            <div class="benefit">
+
+                <h3>Save Time</h3>
+
+                <p>
+                    Explore collections from multiple
+                    clothing shops without having to
+                    search each shop separately.
+                </p>
+
+            </div>
+
+
+            <div class="benefit">
+
+                <h3>AI Virtual Try-on</h3>
+
+                <p>
+                    Preview selected outfits virtually
+                    before making a purchasing decision.
+                </p>
+
+            </div>
+
+
+            <div class="benefit">
+
+                <h3>Shop With Confidence</h3>
+
+                <p>
+                    Compare different outfit options
+                    and make a more informed choice.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FREE TRIAL -->
+
+    <section class="trial" id="trial">
+
+        <h2>Ready to Discover Your Style?</h2>
+
+        <p>
+            Be part of the STYLORA journey.
+            Explore our concept and experience the
+            30-day free pilot.
+        </p>
+
+        <a href="pilot.html" class="button">
+            Try STYLORA for 30 Days
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>STYLORA</h2>
+
+        <p>
+            DISCOVER <span>•</span> TRY <span>•</span> SHOP
+        </p>
+
+        <p>
+            Fashion, Made Smarter.
+        </p>
+
+        <br>
+
+        <p>
+            © 2026 STYLORA. All Rights Reserved.
+        </p>
+
+    </footer>
+
 </body>
-
-
-
 </html>
