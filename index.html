@@ -461,7 +461,17 @@ footer {
         <div class="modal-logo">STYLORA</div>
         <p class="modal-subtitle">Your fashion journey starts here.</p>
 
-       
+        <div class="tabs">
+            <button class="tab active" id="loginTab"
+                onclick="switchTab('login')">
+                Login
+            </button>
+
+            <button class="tab" id="signupTab"
+                onclick="switchTab('signup')">
+                Sign Up
+            </button>
+        </div>
 
         <!-- LOGIN FORM -->
 
@@ -507,70 +517,7 @@ footer {
             </button>
 
             <p class="message" id="signupMessage"></p>
-        </form>
-
-    </div>
-</div>
-
-<script>
-const modal = document.getElementById("authModal");
-
-function openAuth(type) {
-    modal.style.display = "flex";
-    switchTab(type);
-}
-
-function closeAuth() {
-    modal.style.display = "none";
-}
-
-function switchTab(type) {
-    const loginTab = document.getElementById("loginTab");
-    const signupTab = document.getElementById("signupTab");
-    const loginForm = document.getElementById("loginForm");
-    const signupForm = document.getElementById("signupForm");
-
-    loginTab.classList.toggle("active", type === "login");
-    signupTab.classList.toggle("active", type === "signup");
-
-    loginForm.classList.toggle("active", type === "login");
-    signupForm.classList.toggle("active", type === "signup");
-}
-
-window.addEventListener("click", function(event) {
-    if (event.target === modal) {
-        closeAuth();
-    }
-});
-
-// Front-end demonstration only.
-// Real account creation and login require a secure backend.
-
-document.getElementById("signupForm").addEventListener("submit",
-function(event) {
-    event.preventDefault();
-
-    const password = document.getElementById("signupPassword").value;
-    const confirm = document.getElementById("confirmPassword").value;
-    const message = document.getElementById("signupMessage");
-
-    if (password !== confirm) {
-        message.textContent = "Passwords do not match. Please try again.";
-        return;
-    }
-
-    message.textContent =
-        "Form completed! Connect a secure account service to create your account.";
-});
-
-document.getElementById("loginForm").addEventListener("submit",
-function(event) {
-    event.preventDefault();
-
-    document.getElementById("loginMessage").textContent =
-        "Login form completed! Connect your authentication service to sign in.";
-
-    
+            
 <!-- STYLORA CUSTOMER REGISTRATION FORM -->
 
 <form class="auth-form" id="signupForm">
@@ -741,6 +688,69 @@ function(event) {
 
 </script>
 
+            
+        </form>
+
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById("authModal");
+
+function openAuth(type) {
+    modal.style.display = "flex";
+    switchTab(type);
+}
+
+function closeAuth() {
+    modal.style.display = "none";
+}
+
+function switchTab(type) {
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+
+    loginTab.classList.toggle("active", type === "login");
+    signupTab.classList.toggle("active", type === "signup");
+
+    loginForm.classList.toggle("active", type === "login");
+    signupForm.classList.toggle("active", type === "signup");
+}
+
+window.addEventListener("click", function(event) {
+    if (event.target === modal) {
+        closeAuth();
+    }
+});
+
+// Front-end demonstration only.
+// Real account creation and login require a secure backend.
+
+document.getElementById("signupForm").addEventListener("submit",
+function(event) {
+    event.preventDefault();
+
+    const password = document.getElementById("signupPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("signupMessage");
+
+    if (password !== confirm) {
+        message.textContent = "Passwords do not match. Please try again.";
+        return;
+    }
+
+    message.textContent =
+        "Form completed! Connect a secure account service to create your account.";
+});
+
+document.getElementById("loginForm").addEventListener("submit",
+function(event) {
+    event.preventDefault();
+
+    document.getElementById("loginMessage").textContent =
+        "Login form completed! Connect your authentication service to sign in.";
 });
 </script>
 
