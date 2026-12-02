@@ -461,17 +461,7 @@ footer {
         <div class="modal-logo">STYLORA</div>
         <p class="modal-subtitle">Your fashion journey starts here.</p>
 
-        <div class="tabs">
-            <button class="tab active" id="loginTab"
-                onclick="switchTab('login')">
-                Login
-            </button>
-
-            <button class="tab" id="signupTab"
-                onclick="switchTab('signup')">
-                Sign Up
-            </button>
-        </div>
+       
 
         <!-- LOGIN FORM -->
 
@@ -579,6 +569,178 @@ function(event) {
 
     document.getElementById("loginMessage").textContent =
         "Login form completed! Connect your authentication service to sign in.";
+
+    
+<!-- STYLORA CUSTOMER REGISTRATION FORM -->
+
+<form class="auth-form" id="signupForm">
+
+    <h3 style="color:#8b1e3f; margin-bottom:15px;">
+        Create Your STYLORA Account
+    </h3>
+
+    <!-- Personal details -->
+
+    <label for="signupName">Full Name</label>
+    <input type="text" id="signupName"
+        placeholder="Enter your full name"
+        autocomplete="name" required>
+
+    <label for="signupEmail">Email Address</label>
+    <input type="email" id="signupEmail"
+        placeholder="Enter your email address"
+        autocomplete="email" required>
+
+    <label for="signupPhone">Mobile Phone Number</label>
+    <input type="tel" id="signupPhone"
+        placeholder="+94 77 123 4567"
+        autocomplete="tel" required>
+
+    <label for="signupCountry">Country</label>
+    <input type="text" id="signupCountry"
+        placeholder="Enter your country"
+        autocomplete="country-name" required>
+
+    <label for="signupCity">City</label>
+    <input type="text" id="signupCity"
+        placeholder="Enter your city"
+        autocomplete="address-level2" required>
+
+    <!-- Fashion preferences -->
+
+    <label for="fashionPreference">
+        Preferred Fashion Category
+    </label>
+
+    <select id="fashionPreference"
+        style="width:100%; padding:12px; border:1px solid #ccc; border-radius:5px;">
+
+        <option value="">Select your preference</option>
+        <option value="Men's Fashion">Men's Fashion</option>
+        <option value="Women's Fashion">Women's Fashion</option>
+        <option value="Both">Both</option>
+        <option value="No Preference">No Preference</option>
+
+    </select>
+
+    <!-- Password details -->
+
+    <label for="signupPassword">Create Password</label>
+    <input type="password" id="signupPassword"
+        placeholder="Create a password"
+        minlength="8"
+        autocomplete="new-password"
+        required>
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input type="password" id="confirmPassword"
+        placeholder="Re-enter your password"
+        minlength="8"
+        autocomplete="new-password"
+        required>
+
+    <!-- Terms and conditions -->
+
+    <label style="display:flex; align-items:flex-start;
+                  gap:10px; font-weight:normal; line-height:1.5;">
+
+        <input type="checkbox" id="termsAgreement"
+            required style="width:auto; margin-top:4px;">
+
+        I agree to the Terms and Conditions and Privacy Policy.
+
+    </label>
+
+    <!-- Submit button -->
+
+    <button class="auth-submit" type="submit">
+        Create My Account
+    </button>
+
+    <p class="message" id="signupMessage"></p>
+
+</form>
+
+
+<!-- REGISTRATION JAVASCRIPT -->
+
+<script>
+
+document.getElementById("signupForm").addEventListener("submit",
+function(event) {
+
+    event.preventDefault();
+
+    // Collect customer information
+
+    const name = document.getElementById("signupName").value.trim();
+
+    const email = document.getElementById("signupEmail").value.trim();
+
+    const phone = document.getElementById("signupPhone").value.trim();
+
+    const country = document.getElementById("signupCountry").value.trim();
+
+    const city = document.getElementById("signupCity").value.trim();
+
+    const fashionPreference =
+        document.getElementById("fashionPreference").value;
+
+    const password =
+        document.getElementById("signupPassword").value;
+
+    const confirm =
+        document.getElementById("confirmPassword").value;
+
+    const message = document.getElementById("signupMessage");
+
+
+    // Check password length
+
+    if (password.length < 8) {
+        message.textContent =
+            "Password must contain at least 8 characters.";
+        return;
+    }
+
+
+    // Check whether passwords match
+
+    if (password !== confirm) {
+        message.textContent =
+            "Passwords do not match. Please try again.";
+        return;
+    }
+
+
+    // Check terms and conditions
+
+    if (!document.getElementById("termsAgreement").checked) {
+        message.textContent =
+            "Please accept the Terms and Conditions.";
+        return;
+    }
+
+
+    // Display registration confirmation
+
+    message.textContent =
+        "Thank you, " + name +
+        "! Your registration form has been completed successfully.";
+
+    console.log("Customer registration details:", {
+        name: name,
+        email: email,
+        phone: phone,
+        country: country,
+        city: city,
+        fashionPreference: fashionPreference
+    });
+
+});
+
+</script>
+
 });
 </script>
 
